@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-pkg
+win-unpacked
+out
+.DS_Store
+.eslintcache
+*.log*
+
+# Large bundled CSV data files (110-130 MB each — exceed GitHub's 100 MB limit).
+# Run the fetch script to regenerate: node scripts/fetch-market-data.mjs
+src/renderer/public/data/*.csv
+
+# Dukascopy download cache / raw tick data
+.dukascopy-raw/
+.dukascopy-cache/
+.tmp-speed/

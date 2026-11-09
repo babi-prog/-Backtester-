@@ -1,0 +1,43 @@
+appId: com.jbacktest.app
+productName: jBacktest
+electronDist: node_modules/electron/dist
+directories:
+  buildResources: build
+  output: dist
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  # Download scratch space and caches are hundreds of MB and never used at runtime.
+  - '!{.dukascopy-raw,.dukascopy-cache,.tmp-speed}/*'
+  - '!.eslintcache'
+  # Build output, including alternate output dirs used when dist/ is locked.
+  - '!dist*/*'
+  - '!electron.vite.config.{js,ts,mjs,mts}'
+  - '!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+# Unpack the large CSV data files from the asar so the main process can
+# read them with random-access I/O (fs.open + position-based reads).
+asarUnpack:
+  - 'out/renderer/data/**'
+win:
+  executableName: jBacktest
+  icon: build/icon.ico
+  signExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: jBacktest
+  artifactName: ${productName}-${version}-setup.${ext}
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
+npmRebuild: false

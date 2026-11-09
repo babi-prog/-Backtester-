@@ -1,0 +1,332 @@
+/* UI polish layer: hover/press feedback, tooltips and motion.
+   Purely visual — no layout or behaviour changes. */
+
+:root {
+  --ui-accent: #2962ff;
+  --ui-surface: #1e222d;
+  --ui-border: #2b2b43;
+}
+
+html,
+body {
+  background: #131722;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- global button / control feedback ---------- */
+
+button,
+label,
+.ui-swatch {
+  transition:
+    box-shadow 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.12s ease,
+    filter 0.16s ease;
+}
+
+button:hover,
+label:hover {
+  box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.07);
+}
+
+button:active,
+label:active {
+  transform: scale(0.965);
+}
+
+input,
+textarea,
+select {
+  transition:
+    box-shadow 0.16s ease,
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 2px rgba(41, 98, 255, 0.35);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+label:focus-visible {
+  outline: 2px solid rgba(41, 98, 255, 0.8);
+  outline-offset: 2px;
+}
+
+.ui-swatch {
+  border-radius: 6px;
+}
+
+.ui-swatch:hover {
+  transform: scale(1.09);
+  box-shadow: 0 0 0 2px rgba(41, 98, 255, 0.55);
+}
+
+/* ---------- fast tooltips for the drawing toolbar ---------- */
+
+.has-tip {
+  position: relative;
+}
+
+.has-tip::before {
+  content: attr(data-tip);
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 12px);
+  z-index: 300;
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 1px solid #3b3f54;
+  background: #0c0f16;
+  color: #e6e9f0;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-6px, -50%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  transition:
+    opacity 0.14s ease 0.22s,
+    transform 0.14s ease 0.22s;
+}
+
+.has-tip:hover::before {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* ---------- symbol selector ---------- */
+
+.symbol-select {
+  appearance: none;
+  background-color: #131722;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #8a919e 50%),
+    linear-gradient(135deg, #8a919e 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 9px) 50%;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+  color: #fff;
+  border: 1px solid #2b2b43;
+  border-radius: 6px;
+  padding: 6px 26px 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.symbol-select:hover {
+  border-color: #2962ff;
+  box-shadow: 0 0 0 2px rgba(41, 98, 255, 0.18);
+}
+
+.symbol-select option,
+.symbol-select optgroup {
+  background: #131722;
+  color: #d1d4dc;
+}
+
+.data-status {
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: #8a919e;
+}
+
+/* ---------- date jump picker ---------- */
+
+.date-jump {
+  display: inline-flex;
+  align-items: center;
+  background-color: #2b2b43;
+  border-radius: 4px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.date-jump input[type='date'] {
+  background: transparent;
+  border: none;
+  color: #fff;
+  color-scheme: dark;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.date-jump input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(0.8);
+  opacity: 0.85;
+}
+
+.date-jump:hover {
+  box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.07);
+}
+
+/* ---------- tool flyout menu ---------- */
+
+.tool-menu {
+  animation: ui-menu-in 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.tool-menu-title {
+  letter-spacing: 0.08em;
+}
+
+@keyframes ui-menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* ---------- drawing feedback ---------- */
+
+.draw {
+  transition:
+    filter 0.16s ease,
+    opacity 0.16s ease;
+}
+
+.draw:hover {
+  filter: brightness(1.3) drop-shadow(0 0 6px rgba(41, 98, 255, 0.45));
+}
+
+.draw-sel {
+  filter: drop-shadow(0 0 5px rgba(41, 98, 255, 0.9));
+}
+
+/* ---------- overlay + panel motion ---------- */
+
+.tool-badge {
+  animation: ui-badge-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 8px 20px rgba(41, 98, 255, 0.35);
+}
+
+@keyframes ui-badge-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pine-panel {
+  animation: ui-panel-in 0.22s ease-out;
+}
+
+@keyframes ui-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.view-fade {
+  animation: ui-fade-in 0.2s ease-out;
+}
+
+@keyframes ui-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- cards and calendar cells ---------- */
+
+.cal-day,
+.trade-card,
+.stat-card {
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.2s ease;
+}
+
+.cal-day:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
+}
+
+.cal-day:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.trade-card:hover,
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+}
+
+/* ---------- scrollbars ---------- */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3b3f54 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #353a4d;
+  background-clip: content-box;
+  border: 2px solid transparent;
+  border-radius: 8px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #4a5068;
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    transition-duration: 0.001s !important;
+  }
+}
